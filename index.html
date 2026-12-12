@@ -1,268 +1,208 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auto Flow - Car Wash POS</title>
-  <style>
-    :root {
-      --blue:#0061fb; --blue-dark:#003cff; --blue-slate:#556c73;
-      --cyan:#00d4ff; --white:#fff; --bg:#f8f9fa; --text:#212529;
-      --success:#28a745;
+
+<!DOCTYPE html><!-- This site was created in Webflow. https://webflow.com --><!-- Last Published: Sat Mar 28 2026 09:44:28 GMT+0000 (Coordinated Universal Time) --><html data-wf-domain="autoflowpos.webflow.io" data-wf-page="698df0b7857895b90b526262" data-wf-site="698df0b1857895b90b526044" data-wf-status="1" lang="en"><head><meta charset="utf-8"/><link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/><title>Auto Flow - The Smart Solution</title><meta content="Auto Flow - The Smart Solution" property="og:title"/><meta content="Auto Flow - The Smart Solution" name="twitter:title"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="Webflow" name="generator"/><link href="https://cdn.prod.website-files.com/698df0b1857895b90b526044/css/autoflowpos.webflow.shared.c39c04f98.css" rel="stylesheet" type="text/css" integrity="sha384-w5wE+YhskcIHNDQ4K2CXNTxyogaCe1kR2GpVFolWCDfHi2czEk8N1QKcp5tJFNbd" crossorigin="anonymous"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/><script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script><script type="text/javascript">WebFont.load({  google: {    families: ["Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic","Inter:300,400,500,600,700"]  }});</script><script type="text/javascript">!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script><link href="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698ef1cfca04030579caa378_favicon-32x32.png" rel="shortcut icon" type="image/x-icon"/><link href="https://cdn.prod.website-files.com/698df0b1857895b90b526044/69c63f2010fd92d9e1dbf52d_autoflow%20logo%20solo-256x256.png" rel="apple-touch-icon"/><style>.w-webflow-badge{display:none!important;visibility:hidden!important;pointer-events:none!important}</style></head><body><div class="page-wrapper"><div class="global-styles w-embed"><style>
+
+
+/* Make text look crisper and more legible in all browsers */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus state style for keyboard navigation for the focusable elements */
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 0.125rem solid #4d65ff;
+   outline-offset: 0.125rem;
+}
+
+/* Set color style to inherit */
+.inherit-color * {
+    color: inherit;
+}
+
+/* Get rid of top margin on first element in any rich text element */
+.w-richtext > :not(div):first-child, .w-richtext > div:first-child > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Get rid of bottom margin on last element in any rich text element */
+.w-richtext>:last-child, .w-richtext ol li:last-child, .w-richtext ul li:last-child {
+	margin-bottom: 0 !important;
+}
+
+
+/* Make sure containers never lose their center alignment */
+.container-medium,.container-small, .container-large {
+	margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+/* 
+Make the following elements inherit typography styles from the parent and not have hardcoded values. 
+Important: You will not be able to style for example "All Links" in Designer with this CSS applied.
+Uncomment this CSS to use it in the project. Leave this message for future hand-off.
+*/
+/*
+a,
+.w-input,
+.w-select,
+.w-tab-link,
+.w-nav-link,
+.w-dropdown-btn,
+.w-dropdown-toggle,
+.w-dropdown-link {
+  color: inherit;
+  text-decoration: inherit;
+  font-size: inherit;
+}
+*/
+
+/* Apply "..." after 3 lines of text */
+.text-style-3lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+/* Apply "..." after 2 lines of text */
+.text-style-2lines {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+
+/* Adds inline flex display */
+.display-inlineflex {
+  display: inline-flex;
+}
+
+/* These classes are never overwritten */
+.hide {
+  display: none !important;
+}
+
+@media screen and (max-width: 991px) {
+    .hide, .hide-tablet {
+        display: none !important;
     }
-    * { box-sizing: border-box; margin:0; padding:0; }
-    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    /* ---- Progress Bar ---- */
-    #progress { position: fixed; top:0; left:0; height:4px; background: var(--cyan); width:0%; z-index:9999; transition: width .3s; }
-    .progress-text { position: fixed; top:8px; left:0; padding:0 1rem; font-size:0.8rem; color: var(--text); user-select: none; }
-    /* ---- Header / Region ---- */
-    .header { padding:2rem 1rem; text-align: center; }
-    .header h1 { font-size:2.5rem; margin-bottom:0.5rem; background: var(--blue); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .region-badge { margin-top:1rem; font-size:0.9rem; opacity:0; transition: opacity .4s; }
-    .region-badge.visible { opacity:1; }
-    /* ---- Pricing ---- */
-    .pricing { max-width: 800px; margin: 3rem auto; }
-    .pricing h2 { text-align: center; margin-bottom: 2rem; }
-    .table { display: none; }
-    .table.active { display: block; }
-    .table zf { color: var(--blue); }
-    .table my { color: #ffd32a; }
-    .tier { border:2px solid currentColor; border-radius:8px; padding:2rem; margin-bottom:1rem; transition: background .2s; }
-    .tier:hover { background: rgba(0,0,0,.03); }
-    .tier h3 { margin-bottom:0.5rem; }
-    .price { font-size:2.2rem; font-weight:bold; margin:1rem 0; position: relative; }
-    .price .currency { position: absolute; right:0; top:0; font-size:1rem; }
-    .features { margin:1.5rem 0; padding-left:1.5rem; }
-    .features li { margin-bottom:0.5rem; }
-    .cta { text-align: center; margin-top:2rem; }
-    .cta a { display:inline-block; padding:1rem 2rem; background: var(--blue); color:#fff; text-decoration:none; border-radius:4px; font-size:1.1rem; }
-    .cta a:hover { background: var(--blue-dark); }
-    /* ---- FAQ ---- */
-    .faq { max-width: 800px; margin: 3rem auto; }
-    .faq h2 { text-align: center; margin-bottom: 2rem; }
-    .question { margin-bottom:1rem; }
-    .question q { font-weight:bold; display: block; margin-bottom:0.5rem; }
-    .answer { color: #555; }
-    /* ---- Footer ---- */
-    footer { text-align: center; padding: 2rem; color: #777; font-size: 0.9rem; }
-  </style>
-</head>
-<body>
+}
+  @media screen and (max-width: 767px) {
+    .hide-mobile-landscape{
+      display: none !important;
+    }
+}
+  @media screen and (max-width: 479px) {
+    .hide-mobile{
+      display: none !important;
+    }
+}
+ 
+.margin-0 {
+  margin: 0rem !important;
+}
+  
+.padding-0 {
+  padding: 0rem !important;
+}
 
-  <!-- Progress Bar -->
-  <div id="progress"></div>
-  <div class="progress-text" id="progressText">Detecting your region…</div>
+.spacing-clean {
+padding: 0rem !important;
+margin: 0rem !important;
+}
 
-  <!-- Header -->
-  <header class="header">
-    <h1>Auto Flow</h1>
-    <div class="region-badge" id="regionBadge">Prices in <span id="currencySymbol">R</span> (South Africa)</div>
-  </header>
+.margin-top {
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
 
-  <!-- Main Content -->
-  <main>
+.padding-top {
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
+  
+.margin-right {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+  margin-left: 0rem !important;
+}
 
-    <!-- Hero / Headline -->
-    <section style="padding: 3rem 1rem; text-align: center;">
-      <h2 style="font-size: 2rem; margin-bottom: 1rem;">AutoFLOW is the point-of-sale and job-management app built specifically for car washes and vehicle-care businesses — it scans the license disc, creates the job card, takes the payment, and keeps working when the power goes out.</h2>
-      <p style="max-width: 600px; margin: 2rem auto; font-size: 1.1rem;">AutoFLOW is a car-wash POS system that runs on the phone your staff already carry. Scan a license disc, the customer and vehicle history load automatically, the job card is created, and every service on that job is tracked from arrival to handover. Everything is stored on-device and syncs to the cloud when there's signal — so a load-shedding afternoon doesn't cost you a single job.</p>
-    </section>
+.padding-right {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+  padding-left: 0rem !important;
+}
 
-    <!-- 5 Benefit Sections -->
-    <section style="max-width: 800px; margin: 3rem auto; padding: 0 1rem;">
-      <!-- 1 -->
-      <div style="margin-bottom: 3rem;">
-        <h3 style="margin-bottom: 1rem;">Hand-writing plate numbers, typos, lost paper slips</h3>
-        <p>License disc barcode scan + manual plate entry with autocomplete from past vehicles.</p>
-      </div>
-      <!-- 2 -->
-      <div style="margin-bottom: 3rem;">
-        <h3 style="margin-bottom: 1rem;">No record of what was done on which car</h3>
-        <p>Digital job card per vehicle with full service history and status tracking.</p>
-      </div>
-      <!-- 3 -->
-      <div style="margin-bottom: 3rem;">
-        <h3 style="margin-bottom: 1rem;">Cash-up never matches</h3>
-        <p>Every transaction recorded with method (cash/card/EFT/mobile) and per-user, with shift/staff tracking.</p>
-      </div>
-      <!-- 4 -->
-      <div style="margin-bottom: 3rem;">
-        <h3 style="margin-bottom: 1rem;">Power cuts = closed business</h3>
-        <p>Offline‑first local database that queues everything and syncs later.</p>
-      </div>
-      <!-- 5 -->
-      <div>
-        <h3 style="margin-bottom: 1rem;">"I never got my invoice" arguments</h3>
-        <p>Digital receipt as PDF — share or WhatsApp instantly.</p>
-      </div>
-    </section>
+.margin-bottom {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
 
-    <!-- Pricing -->
-    <section class="pricing">
-      <h2>Choose your tier</h2>
+.padding-bottom {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
 
-      <!-- ZA Table (initially visible) -->
-      <div id="table-Za" class="table table-zf active">
-        <div class="tier"><h3>Starter</h3><p class="price">R<span class="period">249</span>/<span class="period">month</span></p><ul class="features"><li>Offline‑first database</li><li>License‑disc barcode scan</li><li>Digital job cards</li><li>Per‑user transaction tracking</li><li>Email support</li></ul><div class="cta"><a href="#" data-price-id="price_za_starter">Get a quote</a></div></div>
+.margin-left {
+  margin-top: 0rem !important;
+  margin-right: 0rem !important;
+  margin-bottom: 0rem !important;
+}
+  
+.padding-left {
+  padding-top: 0rem !important;
+  padding-right: 0rem !important;
+  padding-bottom: 0rem !important;
+}
+  
+.margin-horizontal {
+  margin-top: 0rem !important;
+  margin-bottom: 0rem !important;
+}
 
-        <div class="tier"><h3>Business</h3><p class="price">R<span class="period">599</span>/<span class="period">month</span></p><ul class="features"><li>All Starter features</li><li>Multi‑branch support</li><li>Real‑time dashboard</li><li>Shift & staff tracking</li><li>Priority support</li></ul><div class="cta"><a href="#" data-price-id="price_za_business">Get a quote</a></div></div>
+.padding-horizontal {
+  padding-top: 0rem !important;
+  padding-bottom: 0rem !important;
+}
 
-        <div class="tier"><h3>Premium</h3><p class="price">R<span class="period">999</span>/<span class="period">month</span></p><ul class="features"><li>All Business features</li><li>Fleet map with vehicle locations</li><li>AI business assistant</li><li>Branch comparison reports</li><li>24/7 support</li></ul><div class="cta"><a href="#" data-price-id="price_za_premium">Get a quote</a></div></div>
-      </div>
+.margin-vertical {
+  margin-right: 0rem !important;
+  margin-left: 0rem !important;
+}
+  
+.padding-vertical {
+  padding-right: 0rem !important;
+  padding-left: 0rem !important;
+}
 
-      <!-- MY Table (initially hidden; will be shown/fill ed by script) -->
-      <div id="table-My" class="table table-my">
-        <!-- Initially we keep placeholder text; the script will replace the .price contents -->
-        <div class="tier"><h3>Starter</h3><p class="price">Loading…</p><ul class="features"><li>Offline‑first database</li><li>License‑disc barcode scan</li><li>Digital job cards</li><li>Per‑user transaction tracking</li><li>Email support</li></ul><div class="cta"><a href="#" data-price-id="price_my_starter">Get a quote</a></div></div>
+/* Hide scrollbar for Chrome, Safari and Opera */
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
 
-        <div class="tier"><h3>Business</h3><p class="price">Loading…</p><ul class="features"><li>All Starter features</li><li>Multi‑branch support</li><li>Real‑time dashboard</li><li>Shift & staff tracking</li><li>Priority support</li></ul><div class="cta"><a href="#" data-price-id="price_my_business">Get a quote</a></div></div>
+/* Hide scrollbar for IE, Edge and Firefox */
+.sidebar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
 
-        <div class="tier"><h3>Premium</h3><p class="price">Loading…</p><ul class="features"><li>All Business features</li><li>Fleet map with vehicle locations</li><li>AI business assistant</li><li>Branch comparison reports</li><li>24/7 support</li></ul><div class="cta"><a href="#" data-price-id="price_my_premium">Get a quote</a></div></div>
-      </div>
-    </section>
+.spacer * { padding: 0 }
 
-    <!-- FAQ -->
-    <section class="faq">
-      <h2>Frequently Asked Questions</h2>
-
-      <div class="question">
-        <q>Does Auto Flow work during load‑shedding?</q>
-        <div class="answer">Yes. Auto Flow has an offline‑first local database that queues all transactions locally. Once power or signal returns, the data syncs to the cloud automatically. No job is ever lost.</div>
-      </div>
-
-      <div class="question">
-        <q>Can I use Auto Flow without a smartphone?</q>
-        <div class="answer">Staff use their personal phones to run the app — no company‑issued device required. If a phone is lost, all data is safely in the cloud and can be transferred to a new device.</div>
-      </div>
-
-      <div class="question">
-        <q>What data do you store and how is it protected?</q>
-        <div class="answer">We store business information (name, address, phone, email), subscription details, payment method records (method only — no card data is stored), and customer service history. All data is encrypted at rest and transmitted over HTTPS. We comply with the Protection of Personal Information Act (POPIA), 2013, and do not sell or share your data with third parties for marketing.</div>
-      </div>
-
-      <div class="question">
-        <q>Does Auto Flow process card payments?</q>
-        <div class="answer">No — the app records the payment method (cash, card, EFT, mobile) and reconciles daily. It does not integrate a payment gateway or process actual card transactions. For card processing, you'll need a separate payment gateway or a Merchant of Record service.</div>
-      </div>
-
-      <div class="question">
-        <q>Can the app manage multiple wash bays or sites?</q>
-        <div class="answer">Yes. The Business and Premium tiers support multiple branches, with per‑user roles and permissions. You can compare performance across sites from the real‑time dashboard.</div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>Auto Flow • Car Wash POS System • <a href="#legal">Legal</a> | <a href="#privacy">Privacy</a></p>
-  </footer>
-
-  <!-- ---- Script: Country Detection + Real‑time Currency Conversion ---- -->
-  <script>
-    // Show progress bar & text
-    const progress = document.getElementById('progress');
-    const progressText = document.getElementById('progressText');
-    progress.style.width = '0%';
-    progressText.style.display = 'block';
-
-    // 1️⃣ Detect country
-    fetch('https://api.country.is')
-      .then(r => r.json())
-      .then(data => {
-        const country = data.country; // e.g. "South Africa" or "Malaysia"
-        const isMalaysia = country && country.toLowerCase().includes('malaysia');
-
-        // Update progress
-        progress.style.width = '50%';
-        progressText.textContent = `Detected: ${country}`;
-
-        // 2️⃣ Set up currency & conversion
-        const regionBadge = document.getElementById('regionBadge');
-        const currencySymbol = document.getElementById('currencySymbol');
-        const tableZa = document.getElementById('table-Za');
-        const tableMy = document.getElementById('table-My');
-
-        // Helper to format price elements
-        function updatePriceEls(className, rate, symbol) {
-          const els = document.querySelectorAll(className);
-          els.forEach(el => {
-            const zar = parseFloat(el.dataset.zar); // we'll add data-zar attrs below
-            if (!isNaN(zar)) {
-              const converted = (zar * rate).toFixed(0);
-              el.innerHTML = `${symbol}${converted}`;
-            }
-          });
-        }
-
-        if (isMalaysia) {
-          currencySymbol.textContent = 'RM';
-          regionBadge.classList.add('visible');
-          progressText.textContent = `Welcome! Converting ZAR → MYR (live rate)`;
-
-          // Fetch live rate (free, no key)
-          fetch('https://api.exchangerate.host/latest?base=ZAR&symbols=MYR')
-            .then(r => r.json())
-            .then(data => {
-              const rate = data.rates.MYR || 1; // fallback 1:1 if fails
-              // Store ZAR values for conversion (we'll re‑read them)
-              // The price elements currently have ZAR text; we'll convert them
-              // But our HTML currently has plain "R249" etc. We'll re‑pattern them:
-              // We'll look for "R" followed by numbers and convert
-              document.querySelectorAll('.price').forEach(el => {
-                const match = el.textContent.match(/R(\d+)/);
-                if (match) {
-                  const zar = parseInt(match[1], 10);
-                  const myr = (zar * rate).toFixed(0);
-                  el.innerHTML = `RM${myr}`;
-                }
-              });
-              // Update badge with rate info
-              progressText.textContent = `1 ZAR = ${rate.toFixed(2)} MYR (approx.)`;
-              // Hide progress after delay
-              setTimeout(() => {
-                progress.style.display = 'none';
-                progressText.style.display = 'none';
-              }, 3000);
-            })
-            .catch(() => {
-              // ---- Fallback: hardcoded approximate RM numbers ----
-              // Write the approximate RM prices directly into the DOM
-              document.querySelectorAll('.price')[0].innerHTML = 'RM60'; // Starter
-              document.querySelectorAll('.price')[1].innerHTML = 'RM150'; // Business
-              document.querySelectorAll('.price')[2].innerHTML = 'RM250'; // Premium
-              currencySymbol.textContent = 'RM';
-              regionBadge.classList.add('visible');
-              progressText.textContent = `Live rate unavailable – showing approximate Malaysian Ringgit prices.`;
-              setTimeout(() => {
-                progress.style.display = 'none';
-                progressText.style.display = 'none';
-              }, 3000);
-            });
-        } else {
-          // Default: South Africa
-          currencySymbol.textContent = 'R';
-          regionBadge.classList.add('visible');
-          tableZa.classList.add('active');
-          tableMy.classList.remove('active');
-          progressText.textContent = `Showing South African Rand prices.`;
-          setTimeout(() => {
-            progress.style.display = 'none';
-            progressText.style.display = 'none';
-          }, 2500);
-        }
-      })
-      .catch(() => {
-        // Fallback: assume ZA, show progress completed with warning
-        progress.style.width = '100%';
-        progressText.textContent = `Detection unavailable – showing South African prices.`;
-        setTimeout(() => { progress.style.display = 'none'; progressText.style.display = 'none'; }, 2500);
-
-        // Default to ZA table
-        document.getElementById('table-Za').classList.add('active');
-        document.getElementById('table-My').classList.remove('active');
-        document.getElementById('currencySymbol').textContent = 'R';
-        document.getElementById('regionBadge').classList.add('visible');
-      });
-  </script>
-</body>
-</html>
+</style></div><div data-animation="default" class="navbar w-nav" data-easing2="ease-in-back" data-easing="ease-out" data-collapse="medium" data-w-id="9edf84aa-1c78-d247-2c17-fa546717f184" role="banner" data-no-scroll="1" data-duration="500"><div class="padding-global is-navbar"><div class="container-full"><div class="navbar_content"><a href="/" aria-current="page" class="navbar_logo-link w-nav-brand w--current"><img width="900" height="Auto" alt="" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df11693a76dcc4752e808_autoflow%20logo%20solo.png" loading="lazy" class="navbar_logo"/></a><div class="nav_wrap"><nav role="navigation" class="nav_mobile w-nav-menu"><div class="navbar_list"><a href="/#features" id="features-section" class="nav_links w-nav-link">Features</a><a href="/#testimonials" id="testimonial-section" class="nav_links w-nav-link">Testimonials</a><a href="/#pricing" id="pricing-section" class="nav_links w-nav-link">Pricing</a><a href="/#about" id="about-section" class="nav_links w-nav-link">About</a><a href="/#faq" id="faq-section" class="nav_links w-nav-link">FAQ</a><a href="legal.html" id="legal-page" class="nav_links w-nav-link">Legal</a></div></nav></div><div class="nav_buttons-wrap"><div class="login-wrap hide-mobile-landscape"><a href="https://forms.gle/5mWqX3hB6pYB49xr8" class="button is-small w-button">Book a demo</a></div><div class="menu-button w-nav-button"><div class="nav-button_component"><div class="nav-button_line is-first"></div><div class="nav-button_line is-second"></div><div class="nav-button_line is-third"></div></div></div></div></div></div></div></div><main class="main-wrapper"><section data-w-id="4695cb39-d177-6352-49b0-11a5c85b4409" class="section_hero"><div class="padding-global is-hero"><div class="container-full"><div class="hero_layout"><div id="w-node-_84a90020-20b7-8c10-b00c-8e0ae2c92a54-0b526262"><h1 class="h1-wrap"><span data-w-id="5e4b8abe-670e-87cb-5dd6-eb930d5a0bd3" style="opacity:0" class="hero_heading"><div class="hero_heading-front"><span class="big-text">Transform</span></div><div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);transform-style:preserve-3d" class="hero_heading-back"><span class="big-text">transform</span></div></span><span data-w-id="d1aa22af-c80f-dc7f-99e4-635ddaa104a9" style="opacity:0" class="hero_heading"><div class="hero_heading-front"><span class="big-text">Your Car Wash</span></div><div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);transform-style:preserve-3d" class="hero_heading-back"><span class="big-text">Your Car Wash</span></div></span><span data-w-id="fca810e1-6acf-d66d-36af-a30e175d790b" style="opacity:0" class="hero_heading"><div class="hero_heading-front"><span class="big-text">with inteligent management</span></div><div style="-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(-90deg) rotateY(0) rotateZ(0) skew(0, 0);transform-style:preserve-3d" class="hero_heading-back"><span class="big-text">with inteligent management</span></div></span></h1><div class="spacer-medium"></div><div data-w-id="89e7f9d3-d218-05fa-fa75-35f33ab09d8d" style="opacity:0;-webkit-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="max-width-large"><div class="text-color-secondary"><strong><em class="italic-text">AutoFLOW</em></strong> is an advanced car wash POS system.<br/>Streamline operations, increase revenue,<br/>and delight customers with our all-in-one platform.</div></div></div><div id="w-node-_453c9aca-ba81-7a80-bd2c-81eae5a42470-0b526262" data-w-id="453c9aca-ba81-7a80-bd2c-81eae5a42470" style="opacity:0" class="container_img"><div class="hero_img-h"><img src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile.png" loading="lazy" sizes="(max-width: 2000px) 100vw, 2000px" srcset="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile-p-500.png 500w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile-p-800.png 800w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile-p-1080.png 1080w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile-p-1600.png 1600w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile.png 2000w" alt="" class="img"/></div></div></div></div></div></section><section data-w-id="fc3cbf93-299c-c5ae-4b55-7bde9697f411" class="section_about"><div class="aboout_wrap"><div class="padding-section-medium"></div><div class="padding-global"><div class="container-full"><div class="max-width-big"><h2 class="text-3xl scroll-slide-up">Everything You Need to Run a Successful Car Wash</h2></div><div class="spacer-medium"></div><div class="max-width-large"><div class="text-color-secondary scroll-slide-up">Designed specifically for South African car wash businesses with local support and customization.</div></div><div class="spacer"><div STYLE="height:3.875rem" class="spacer-desktop"></div><div STYLE="height:3rem" class="spacer-tablet"></div><div STYLE="height:2rem" class="spacer-mobile"></div></div><div class="w-layout-grid about_numbers"><div data-w-id="bf20b604-a5f4-1329-00da-a263f435725c" class="card-number is-1"><div class="text-block">Scan license discs instantly with your phone&#x27;s camera. Eliminate manual entry errors and speed up check-in by 90%.</div><div class="text-color-on-primary"><strong data-w-id="26bfe39d-dd85-557d-9570-f16aeeafc9cb" class="bold-text">Smart License Scanning</strong></div></div><div data-w-id="b0c5bf50-6ff7-dfdd-0a57-57174eb464dd" class="card-number is-2"><div class="text-block">Create professional digital job cards with automatic customer details. Track each vehicle&#x27;s progress from start to finish.</div><div class="text-color-on-primary"><strong data-w-id="397ce0e4-8ad1-c48b-51f5-977816404516">Digital Job Cards</strong></div></div><div data-w-id="c89d0fb3-ab56-e4e0-a68b-c6ca6ecf817c" class="card-number is-3"><div class="text-block">Accept cash, card, EFT, and mobile payments. Automatically track every transaction and generate detailed reports.</div><div data-w-id="c89d0fb3-ab56-e4e0-a68b-c6ca6ecf8180" class="text-block-2"><strong>Payment Processing</strong></div></div></div></div></div><div class="padding-section-medium"></div></div></section><section class="section_text"><div class="padding-section-medium"></div><div class="padding-global is-t"><div class="container-medium"><h1>How It Works</h1><div class="div-block"></div><div style="padding-top:55.85106382978723%" class="w-video w-embed"><iframe class="embedly-embed" src="//cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fplayer.vimeo.com%2Fvideo%2F1164622880%3Fapp_id%3D122963&dntp=1&display_name=Vimeo&url=https%3A%2F%2Fvimeo.com%2F1164622880&image=https%3A%2F%2Fi.vimeocdn.com%2Fvideo%2F2121339951-29e6d3fda6689fb46f7aef2123e9014c7d7866ef6f0a88eb360e25835765c196-d_1280%3Fregion%3Dus&type=text%2Fhtml&schema=vimeo" width="940" height="525" scrolling="no" allowfullscreen title="Auto Flow"></iframe></div></div></div><div class="padding-section-large is-two"></div><div class="padding-section-large"></div></section><div id="features" class="section_combined"><div class="container-vh"><section data-w-id="5c08497e-ca7d-fecb-8c9e-d81cbb57a5d1" class="section_realtime"><div class="padding-global is-hero"><div class="container-full"><div class="solutions_layout"><div id="w-node-_5c08497e-ca7d-fecb-8c9e-d81cbb57a5d5-0b526262"><h2 class="h2-wrap"><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">ANYTIME</span></div><div class="hero_heading-back"><span class="big-text-h2">ANYTIME</span></div></span><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">REPORTS &amp;</span></div><div class="hero_heading-back"><span class="big-text-h2">REPORTS &amp;</span></div></span><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">Analytics</span></div><div class="hero_heading-back"><span class="big-text-h2">Analytics</span></div></span></h2><div class="spacer-medium"></div><div class="max-width-md"><div class="scroll-slide-up">Get instant insights into your business performance. Track revenue, vehicle counts, and popular services in real-time.</div></div></div><div id="w-node-_5c08497e-ca7d-fecb-8c9e-d81cbb57a5e0-0b526262" data-w-id="5c08497e-ca7d-fecb-8c9e-d81cbb57a5e0" style="-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="container_img is-realtime"><div data-w-id="5c08497e-ca7d-fecb-8c9e-d81cbb57a5e1" class="realtime_img-h"><img src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e38ce2dbc937e1e371ae4_REPORTS.jpg" loading="lazy" sizes="(max-width: 700px) 100vw, 700px" srcset="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e38ce2dbc937e1e371ae4_REPORTS-p-500.jpg 500w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e38ce2dbc937e1e371ae4_REPORTS.jpg 700w" alt="" class="img"/></div></div></div></div></div><div class="button-wrap"></div></section></div><div class="container-vh"><section data-w-id="6bf08cf6-563d-ddb4-3aab-9e7112a5b1da" class="section_solutions"><div class="padding-global is-hero"><div class="container-full"><div class="solutions_layout"><div id="w-node-_6bf08cf6-563d-ddb4-3aab-9e7112a5b1de-0b526262"><div><h2 class="h2-wrap"><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">CUSTOM</span></div><div class="hero_heading-back"><span class="big-text-h2">CUSTOM</span></div></span><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">Solutions</span></div><div class="hero_heading-back"><span class="big-text-h2">Solutions</span></div></span></h2></div><div class="spacer-medium"></div><div class="max-width-md"><div class="text-color-on-primary scroll-slide-up">Whether you’re a growing startup or a multi-bay car wash,<br/>our platform can be customized to suite your business needs. </div></div></div><div id="w-node-_6bf08cf6-563d-ddb4-3aab-9e7112a5b1e9-0b526262" data-w-id="6bf08cf6-563d-ddb4-3aab-9e7112a5b1e9" style="-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="container_img is-solution"><div data-w-id="6bf08cf6-563d-ddb4-3aab-9e7112a5b1ea" class="solutions_img-h"><img src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled.jpg" loading="lazy" sizes="(max-width: 2560px) 100vw, 2560px" srcset="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled-p-500.jpg 500w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled-p-800.jpg 800w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled-p-1080.jpg 1080w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled-p-1600.jpg 1600w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled-p-2000.jpg 2000w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3bf04f6ef68191f322ae_custom-solutions-scaled.jpg 2560w" alt="" class="img"/></div></div></div></div></div><div class="button-wrap"></div></section></div><div class="container-vh"><section data-w-id="c402da7e-2271-c628-6724-a24db1e1b554" class="section_support"><div class="padding-global is-hero"><div class="container-full"><div class="solutions_layout"><div id="w-node-c402da7e-2271-c628-6724-a24db1e1b558-0b526262"><h2 class="h2-wrap"><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">expert</span></div><div class="hero_heading-back"><span class="big-text-h2">expert</span></div></span><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">support</span></div><div class="hero_heading-back"><span class="big-text-h2">support</span></div></span></h2><div class="spacer-medium"></div><div class="max-width-md"><div class="text-color-on-primary scroll-slide-up">Whether you need help setting up, navigating our platform, or optimizing your strategies, we&#x27;re here to guide you every step of the way.<br/>Your success is our priority.</div></div></div><div id="w-node-c402da7e-2271-c628-6724-a24db1e1b55f-0b526262" data-w-id="c402da7e-2271-c628-6724-a24db1e1b55f" style="-webkit-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="container_img is-support"><div data-w-id="c402da7e-2271-c628-6724-a24db1e1b560" class="support_img-h"><img src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3dfe51f8e0e05d02edd3_Screenshot%202026-02-12%20at%2022-54-01%20freelivechatsoftware88.jpg%20(JPEG%20Image%201596%20%C3%97%201000%20pixels).png" loading="lazy" sizes="(max-width: 1058px) 100vw, 1058px" srcset="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3dfe51f8e0e05d02edd3_Screenshot%202026-02-12%20at%2022-54-01%20freelivechatsoftware88.jpg%20(JPEG%20Image%201596%20%C3%97%201000%20pixels)-p-500.png 500w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3dfe51f8e0e05d02edd3_Screenshot%202026-02-12%20at%2022-54-01%20freelivechatsoftware88.jpg%20(JPEG%20Image%201596%20%C3%97%201000%20pixels)-p-800.png 800w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698e3dfe51f8e0e05d02edd3_Screenshot%202026-02-12%20at%2022-54-01%20freelivechatsoftware88.jpg%20(JPEG%20Image%201596%20%C3%97%201000%20pixels).png 1058w" alt="" class="img"/></div></div></div></div></div></section></div><section id="testimonials" data-w-id="0d1ca0de-6ee6-01e1-9af6-a6301644f4a0" class="section_testimonials"><div class="padding-section-medium"></div><div class="padding-global is-testimonials"><div class="container-full"><div class="max-width-large"><h2 class="text-3xl scroll-slide-up">Choose a plan that fits your business needs and budget. No hidden fees, no surprises—just straightforward pricing for powerful business management.</h2></div><div class="spacer"><div STYLE="height: 3.875rem" class="spacer-desktop"></div><div STYLE="height: 3.25rem" class="spacer-tablet"></div><div STYLE="height: 2.5rem" class="spacer-mobile"></div></div><div data-w-id="5bede60d-dae7-555b-6613-29ca77a66b69" class="testimonials_grid"><div id="w-node-_63f3238d-0eb8-065a-dd76-0e9cb60dec82-0b526262" class="testimonial_card bg-primary"><div class="text-2xl text-color-on-primary">“What used to be a cumbersome and time-consuming process is now seamless, accurate, and timely.”</div><div class="spacer"><div STYLE="height: 7.5rem" class="spacer-desktop"></div><div STYLE="height: 6.25rem" class="spacer-tablet"></div><div STYLE="height: 3rem" class="spacer-mobile"></div></div><div><div class="text-lg text-color-on-primary">Carlos Fernández</div><div class="spacer-xsmall"></div><div class="text-color-on-primary">Director at Splishy Splash, Ceres</div></div></div><div id="w-node-_62851499-4571-ef6d-bae3-2e440544f12d-0b526262" class="testimonial_card bg-secondary"><div class="text-2xl text-color-on-primary">I was losing track of jobs daily. Paper slips got lost, staff forgot to write down services, and my end-of-day cash never matched. Auto Flow changed everything. The barcode scan is magic—three seconds and the customer is loaded. Now every job is tracked, every rand accounted for. I got my 15% back in the first month.</div><div class="spacer"><div STYLE="height: 7.5rem" class="spacer-desktop"></div><div STYLE="height: 6.25rem" class="spacer-tablet"></div><div STYLE="height: 3rem" class="spacer-mobile"></div></div><div><div class="text-lg text-color-on-primary">Pieter Uys</div><div class="spacer-xsmall"></div><div class="text-color-on-primary">Manager at Auto Kleen, Cape Town</div></div></div><div id="w-node-_6d7e6f10-0f84-30e0-0373-60f1b7ff51d6-0b526262" class="testimonial_card bg-mint-light"><div class="text-2xl">Load shedding used to shut us down. Not anymore. Auto Flow works even when the power&#x27;s out and syncs later automatically. My staff learned it in one shift. Customers love the digital receipts—makes us look professional. I&#x27;ve recommended it to  other car wash owners.</div><div class="spacer"><div STYLE="height: 7.5rem" class="spacer-desktop"></div><div STYLE="height: 6.25rem" class="spacer-tablet"></div><div STYLE="height: 3rem" class="spacer-mobile"></div></div><div><div class="text-lg">Sipho Maltabella</div><div class="spacer-xsmall"></div><div>Owner of Sip Soap, Ocean View</div></div></div><div id="w-node-_91e09755-bab0-61bc-02bd-29c97db00ca3-0b526262" class="testimonial_card bg-subtle"><div class="text-2xl">I tried generic POS systems. They&#x27;re built for restaurants, not cars. Auto Flow gets it. The vehicle history, the multiple services per job, the signature capture—it&#x27;s exactly what we needed. My guys take it on the road. No more paper invoices left in glove boxes.</div><div class="spacer"><div STYLE="height: 7.5rem" class="spacer-desktop"></div><div STYLE="height: 6.25rem" class="spacer-tablet"></div><div STYLE="height: 3rem" class="spacer-mobile"></div></div><div><div class="text-lg">Mustafa Anderson</div><div class="spacer-xsmall"></div><div>Director of Hydro Shine, Plattekloof</div></div></div><div id="w-node-afeaff4e-3172-3292-86dd-c833d4af0726-0b526262" class="testimonial_card bg-blue-muted"><div class="text-2xl text-color-on-primary">I was skeptical. Another app, another subscription. But after the free trial, I saw the difference. My team is faster. Customers wait less. The WhatsApp receipts stopped the &quot;I never got my invoice&quot; arguments. The dashboard shows me exactly what&#x27;s happening even when I&#x27;m not there. I sleep better.</div><div class="spacer"><div STYLE="height: 7.5rem" class="spacer-desktop"></div><div STYLE="height: 6.25rem" class="spacer-tablet"></div><div STYLE="height: 3rem" class="spacer-mobile"></div></div><div><div class="text-lg text-color-on-primary">Theo Davids</div><div class="spacer-xsmall"></div><div class="text-color-on-primary">Operations Manager at Flawless, Wynberg</div></div></div></div></div></div></section></div><section id="pricing" class="section_pricing"><div class="padding-section-medium"></div><div class="padding-global"><div class="container-full"><div class="w-layout-grid pricing_layout"><div id="w-node-_10f3dc5e-2f77-9766-cad2-a709b18a5986-0b526262" class="pricing_left"><h2 class="h2-wrap"><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">Pricing</span></div><div class="hero_heading-back"><span class="big-text-h2">Pricing</span></div></span></h2><div class="pricing_spacer"></div></div><div id="w-node-_4001c674-5d92-12d7-9bfa-e1e10f1ba2b9-0b526262" class="pricing_bg"><div class="bg_video w-embed"><video
+  autoplay
+  muted
+  loop
+  playsinline
+  preload="metadata"
+  style="width:100%; height:100%; object-fit:cover"
+>
+  <source src="https://cdn.pixabay.com/video/2022/03/18/111179-689949805_large.mp4" type="video/mp4" />
+  Your browser does not support the video tag.
+</video></div></div><div data-easing="linear" id="w-node-dbb6df00-9fa0-a34a-7617-66107ae51e3d-0b526262" data-current="Tab 1" data-duration-in="0" data-duration-out="0" class="tab w-tabs"><div id="w-node-dbb6df00-9fa0-a34a-7617-66107ae51e3e-0b526262" data-w-id="dbb6df00-9fa0-a34a-7617-66107ae51e3e" style="opacity:0;-webkit-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="tab_menu w-tab-menu"><a data-w-tab="Tab 1" class="tab-link w-inline-block w-tab-link w--current"><h2 class="text-xl"><strong>FREE TRIAL — 14 Days</strong></h2><div class="tab_text-wrapper"><p class="text-color-secondary"><em>For independent operators.</em></p></div></a><a data-w-tab="Tab 2" class="tab-link w-inline-block w-tab-link"><h2 class="text-xl">Business</h2><div class="tab_text-wrapper"><p class="text-color-secondary"><em>For single-location businesses ready to go fully digital.</em></p></div></a><a data-w-tab="Tab 3" class="tab-link w-inline-block w-tab-link"><h2 class="text-xl"><strong>WHITE-LABEL</strong></h2><div class="tab_text-wrapper"><p class="text-color-secondary"><em>For franchises, multi-location operators, and mobile fleets.</em></p></div></a></div><div data-w-id="dbb6df00-9fa0-a34a-7617-66107ae51e51" style="opacity:0;-webkit-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 15%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="tab_content w-tab-content"><div data-w-tab="Tab 1" class="tab_pane w-tab-pane w--tab-active"><div class="tab_wrapper"><div class="pricing_card"><div class="plan_header"><div class="card_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ee_icon-card.svg" alt="graphic" class="img"/></div><div class="plan_title"><div class="text-xl">FREE TRIAL - 14 DAYS</div><div class="text-sm">Essential tools for new businesses</div></div></div><div class="price_plan"><div class="card_price">R0.00</div><div class="text-base">/month</div></div><div class="plan_benefits"><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Full access to all Business features<br/>for 14 days</div></div><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">50 license disc scans</div></div><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Auto Flow branding on receipts</div></div></div><a data-w-id="5d522fb0-37f9-5e5d-2a64-f13f5d7c0af8" href="https://forms.gle/5mWqX3hB6pYB49xr8" target="_blank" class="button is-small w-inline-block"><div class="button-content"><div class="button-text is-one">Book A Demo</div><div class="button-text is-two">Book A Demo</div></div></a></div></div></div><div data-w-tab="Tab 2" class="tab_pane w-tab-pane"><div class="tab_wrapper"><div class="pricing_card"><div class="plan_header"><div class="card_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ee_icon-card.svg" alt="graphic" class="img"/></div><div class="plan_title"><div class="text-xl">BUSINESS</div><div class="text-sm">For Businesses ready to go fully digital.</div></div></div><div class="price_plan"><div class="card_price">R299.00</div><div class="text-base">/month</div></div><div class="plan_benefits"><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Unlimited scanning single device cloud sync</div></div><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Branded receipts (no watermark), digital signatures</div></div><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Real-time dashboard, staff &amp; inventory tracking</div></div></div><a data-w-id="5d522fb0-37f9-5e5d-2a64-f13f5d7c0af8" href="https://temlis.com" target="_blank" class="button is-small w-inline-block"><div class="button-content"><div class="button-text is-one">Book A Demo</div><div class="button-text is-two">Book A Demo</div></div></a></div></div></div><div data-w-tab="Tab 3" class="tab_pane w-tab-pane"><div class="tab_wrapper"><div class="pricing_card"><div class="plan_header"><div class="card_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ee_icon-card.svg" alt="graphic" class="img"/></div><div class="plan_title"><div class="text-xl">WHITE-LABEL</div><div class="text-sm">Multi-branch, full branding</div></div></div><div class="price_plan"><div class="card_price">Custom Quote</div><div class="text-base"></div></div><div class="plan_benefits"><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Your own branded app (custom icon, colours, no Auto Flow)</div></div><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Multi-branch support &amp; geo fleet tracking add-on</div></div><div class="plan_benefit"><div class="icon_list"><div class="tick_icon"><img loading="lazy" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df0b7857895b90b5262ef_tick.svg" alt="graphic" class="img"/></div></div><div class="text-base">Priority onboarding &amp; custom development</div></div></div><a data-w-id="5d522fb0-37f9-5e5d-2a64-f13f5d7c0af8" href="https://temlis.com" target="_blank" class="button is-small w-inline-block"><div class="button-content"><div class="button-text is-one">Book A Demo</div><div class="button-text is-two">Book A Demo</div></div></a></div></div></div></div></div></div></div></div><div class="padding-section-medium"></div></section><section id="faq" class="section_faq"><div class="padding-section-medium"></div><div class="padding-global"><div class="container-full"><div class="faq_layout"><h2 class="h2-wrap"><span data-w-id="685a7a5d-e48c-5517-b64c-e1616e926498" class="hero_heading"><div class="hero_heading-front"><span class="big-text-h2">faq</span></div><div class="hero_heading-back"><span class="big-text-h2">faq</span></div></span></h2><div><div class="text-3xl scroll-slide-up">Explore the answers to common queries, and if you don’t find what you’re looking for, our support team is always ready to assist you.</div><div class="spacer"><div STYLE="height: 5rem" class="spacer-desktop"></div><div STYLE="" class="spacer-tablet"></div><div STYLE="" class="spacer-mobile"></div></div><div data-delay="0" data-hover="false" data-w-id="6b54dbbb-14c4-7ef3-ae74-8743cee71ba3" class="accordion scroll-slide-up w-dropdown"><div class="accordion-toggle w-dropdown-toggle"><div class="spacer-xlarge"></div><div class="text-xl">What makes your Auto Flow platform different from others on the market?</div></div><nav class="accordion-content w-dropdown-list"><div class="content-wrap"><div class="spacer"><div STYLE="height: 0.625rem" class="spacer-desktop"></div><div STYLE="height: 0.625rem" class="spacer-tablet"></div><div STYLE="height: 0.625rem" class="spacer-mobile"></div></div><div class="text-color-secondary">Auto Flow is the only car wash POS built by someone who actually ran a car wash. Our proprietary SA license disc scan eliminates typing—three seconds and the customer loads. We&#x27;re offline-first, so load shedding doesn&#x27;t stop you. WhatsApp receipts, multi-vehicle profiles. Built for car washes, not restaurants. That&#x27;s the difference.</div></div><div class="spacer-xlarge"></div></nav></div><div data-delay="0" data-hover="false" data-w-id="6b54dbbb-14c4-7ef3-ae74-8743cee71ba3" class="accordion scroll-slide-up w-dropdown"><div class="accordion-toggle w-dropdown-toggle"><div class="spacer-xlarge"></div><div class="text-xl">How secure is the data stored on Auto Flow platform?</div></div><nav class="accordion-content w-dropdown-list"><div class="content-wrap"><div class="spacer"><div STYLE="height: 0.625rem" class="spacer-desktop"></div><div STYLE="height: 0.625rem" class="spacer-tablet"></div><div STYLE="height: 0.625rem" class="spacer-mobile"></div></div><div class="text-color-secondary">Your data on Auto Flow is secure. We use industry-standard encryption to protect your information—both when it&#x27;s being sent and when it&#x27;s stored. Access is password-protected and restricted to authorised staff only. Regular automatic backups ensure nothing is lost. We do not sell or share your customer data. Built on trusted cloud infrastructure, Auto Flow keeps your business information safe, private, and always under your control.</div></div><div class="spacer-xlarge"></div></nav></div><div data-delay="0" data-hover="false" data-w-id="6b54dbbb-14c4-7ef3-ae74-8743cee71ba3" class="accordion scroll-slide-up w-dropdown"><div class="accordion-toggle w-dropdown-toggle"><div class="spacer-xlarge"></div><div class="text-xl">Can Auto Flow platform integrate with other tools we already use?</div></div><nav class="accordion-content w-dropdown-list"><div class="content-wrap"><div class="spacer"><div STYLE="height: 0.625rem" class="spacer-desktop"></div><div STYLE="height: 0.625rem" class="spacer-tablet"></div><div STYLE="height: 0.625rem" class="spacer-mobile"></div></div><div class="text-color-secondary">Auto Flow is currently a standalone platform built specifically for car wash operations. While we don&#x27;t offer direct integrations with third-party tools at this stage, we designed the system with flexibility in mind. Data can be exported for use in other applications, and we&#x27;re actively evaluating integration needs based on customer feedback. This includes potential connections with South African payment gateways like PayFast, Yoco, and Ozow for seamless reconciliation, as well as accounting tools like Xero and Sage. If there&#x27;s a specific tool your business relies on, let us know—we&#x27;re listening.</div></div><div class="spacer-xlarge"></div></nav></div><div data-delay="0" data-hover="false" data-w-id="6b54dbbb-14c4-7ef3-ae74-8743cee71ba3" class="accordion scroll-slide-up w-dropdown"><div class="accordion-toggle w-dropdown-toggle"><div class="spacer-xlarge"></div><div class="text-xl">How quickly can we implement Auto Flow platform in our business?</div></div><nav class="accordion-content w-dropdown-list"><div class="content-wrap"><div class="spacer"><div STYLE="height: 0.625rem" class="spacer-desktop"></div><div STYLE="height: 0.625rem" class="spacer-tablet"></div><div STYLE="height: 0.625rem" class="spacer-mobile"></div></div><div class="text-color-secondary">Most clients can get started within days thanks to our guided onboarding process. We provide dedicated support to ensure setup is fast, efficient, and tailored to your organization’s specific needs.</div></div><div class="spacer-xlarge"></div></nav></div></div></div></div></div><div class="padding-section-medium"></div></section><section class="footer"><div class="padding-section-medium"></div><div class="padding-global is-footer"><div class="container-full"><div class="footer_layout"><div><div class="footer_header scroll-slide-up"><h2 class="text-3xl">The Better Solution</h2><a data-w-id="5d522fb0-37f9-5e5d-2a64-f13f5d7c0af8" href="https://forms.gle/5mWqX3hB6pYB49xr8" target="_blank" class="button is-small w-inline-block"><div class="button-content"><div class="button-text is-one">Book A Demo</div><div class="button-text is-two">Book A Demo</div></div></a></div><div class="spacer"><div STYLE="height: 5rem" class="spacer-desktop"></div><div STYLE="height: 3rem" class="spacer-tablet"></div><div STYLE="height: 2rem" class="spacer-mobile"></div></div></div><div class="w-layout-hflex flex-block"><a id="faq-section" href="/#faq" class="footer_links">FAQ</a><a id="contact" href="https://forms.gle/5mWqX3hB6pYB49xr8" class="footer_links">Contact</a><a id="pricing-section" href="/#pricing" class="footer_links">Pricing</a><a id="support" href="https://forms.gle/5mWqX3hB6pYB49xr8" class="footer_links">Support</a><a id="features-section" href="/#features" class="footer_links">Features</a><a id="about-section" href="/#about" class="footer_links w-node-_5b697d2e-eb0d-95e2-294d-1bfe533539dc-48af1d01">About</a><a id="legal-page" href="legal.html" class="footer_links w-node-a38d0541-d9ae-5a75-c5f9-a5312e7d6ddd-48af1d01">Legal</a></div><div class="padding-section-medium"><a href="/" aria-current="page" class="w-inline-block w--current"><img width="900" height="Auto" alt="" src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df11693a76dcc4752e808_autoflow%20logo%20solo.png" loading="lazy" srcset="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df11693a76dcc4752e808_autoflow%20logo%20solo-p-500.png 500w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df11693a76dcc4752e808_autoflow%20logo%20solo-p-800.png 800w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df11693a76dcc4752e808_autoflow%20logo%20solo-p-1080.png 1080w, https://cdn.prod.website-files.com/698df0b1857895b90b526044/698df11693a76dcc4752e808_autoflow%20logo%20solo.png 1473w" sizes="(max-width: 991px) 100vw, 900px" class="navbar_logo"/></a></div><div data-w-id="d18dab82-c35a-f946-eba4-94c548af1d32"><a href="/" aria-current="page" class="w-inline-block w--current"><div class="spacer"><div STYLE="height: 5rem" class="spacer-desktop"></div><div STYLE="height: 3rem" class="spacer-tablet"></div><div STYLE="height: 2rem" class="spacer-mobile"></div></div></a></div><div id="w-node-d18dab82-c35a-f946-eba4-94c548af1d34-48af1d01" class="footer_img"><div class="footer_img-h"><img src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/698eecd64ff822e68a8a89a2_AFPOS-mobile.png" loading="lazy" alt="" class="img"/></div></div></div></div></div></section></main><div></div></div><script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=698df0b1857895b90b526044" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/js/webflow.schunk.36b8fb49256177c8.js" type="text/javascript" integrity="sha384-4abIlA5/v7XaW1HMXKBgnUuhnjBYJ/Z9C1OSg4OhmVw9O3QeHJ/qJqFBERCDPv7G" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/js/webflow.schunk.2be4b9b3e042024e.js" type="text/javascript" integrity="sha384-iZKI5gG48YUQYG3i9DHhTHBhvPtRPmX6O6LlwyU1ieZKWoOqpRnWj8dnGwob0XRv" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/698df0b1857895b90b526044/js/webflow.69f4a655.483fba749647e4ca.js" type="text/javascript" integrity="sha384-lc7/kPVWH+fl4k4xuIp42mpKwTDp3hz4VLnLR5s07I56mWZ2vAGYu8GQ5M6xfQjJ" crossorigin="anonymous"></script><script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script></body></html>
